@@ -270,7 +270,7 @@ export function SuppliersPage() {
           </DialogHeader>
           <form onSubmit={handleSubmit((d: any) => mutation.mutate(d))}>
             <div className="space-y-4 p-6 pt-0">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label>{t("common.name")} *</Label>
                   <Input {...register("name")} />
@@ -285,7 +285,7 @@ export function SuppliersPage() {
                   <Input {...register("companyName")} />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label>{t("common.phone")}</Label>
                   <Input {...register("phone")} />
@@ -298,7 +298,7 @@ export function SuppliersPage() {
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label>{t("common.address")}</Label>
                   <Input {...register("address")} />

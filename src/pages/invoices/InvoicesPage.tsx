@@ -384,7 +384,7 @@ export function InvoicesPage() {
           <form onSubmit={handleSubmit((d: any) => mutation.mutate(d))}>
             <div className="space-y-4 p-6 pt-0">
               {/* Header */}
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-1.5">
                   <Label>{t("invoices.invoiceNumber")}</Label>
                   <Input {...register("invoiceNumber")} />
@@ -466,11 +466,11 @@ export function InvoicesPage() {
                     return (
                       <div
                         key={field.id}
-                        className={`p-3 grid grid-cols-12 gap-2 items-center relative ${
+                        className={`p-3 grid grid-cols-1 md:grid-cols-12 gap-2 items-center relative ${
                           productSearchIdx === idx ? "z-50" : "z-0"
                         }`}>
                         {/* Product search */}
-                        <div className="col-span-4 relative">
+                        <div className="col-span-1 md:col-span-4 relative">
                           <Input
                             placeholder={t("invoices.searchProduct")}
                             value={
@@ -538,7 +538,7 @@ export function InvoicesPage() {
                         </div>
 
                         {/* Unit */}
-                        <div className="col-span-2">
+                        <div className="col-span-1 md:col-span-2">
                           <Input
                             value={lines[idx]?.unit || ""}
                             readOnly
@@ -548,7 +548,7 @@ export function InvoicesPage() {
                         </div>
 
                         {/* Qty */}
-                        <div className="col-span-1">
+                        <div className="col-span-1 md:col-span-1">
                           <Input
                             type="number"
                             min={1}
@@ -558,7 +558,7 @@ export function InvoicesPage() {
                         </div>
 
                         {/* Unit Price */}
-                        <div className="col-span-2">
+                        <div className="col-span-1 md:col-span-2">
                           <Input
                             type="number"
                             step="0.01"
@@ -568,19 +568,19 @@ export function InvoicesPage() {
                         </div>
 
                         {/* Profit info */}
-                        <div className="col-span-1 text-xs text-primary text-center">
+                        <div className="col-span-1 md:col-span-1 text-xs text-primary text-start md:text-center">
                           {lines[idx]?.profitPerUnit
                             ? `+${formatCurrency(lines[idx].profitPerUnit!)}`
                             : ""}
                         </div>
 
                         {/* Line total */}
-                        <div className="col-span-1 text-xs font-medium text-end">
+                        <div className="col-span-1 md:col-span-1 text-xs font-medium text-start md:text-end">
                           {formatCurrency(lineTotal)}
                         </div>
 
                         {/* Remove */}
-                        <div className="col-span-1 flex justify-end">
+                        <div className="col-span-1 md:col-span-1 flex justify-start md:justify-end">
                           <Button
                             type="button"
                             variant="ghost"
@@ -598,7 +598,7 @@ export function InvoicesPage() {
 
               {/* Totals */}
               <div className="flex justify-end">
-                <div className="w-72 space-y-2">
+                <div className="w-full md:w-72 space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">
                       {t("invoices.subtotal")}
@@ -607,7 +607,7 @@ export function InvoicesPage() {
                   </div>
 
                   {/* Discount */}
-                  <div className="grid grid-cols-3 gap-2 items-center">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2 items-center">
                     <Select
                       onValueChange={(v: any) => setValue("discountType", v)}
                       defaultValue="none">
@@ -625,7 +625,7 @@ export function InvoicesPage() {
                         type="number"
                         step="0.01"
                         {...register("discountValue")}
-                        className="text-xs h-8 col-span-2"
+                        className="text-xs h-8 md:col-span-2"
                         placeholder="Discount"
                       />
                     )}

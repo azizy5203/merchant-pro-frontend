@@ -218,7 +218,7 @@ export function WarehousesPage() {
           </DialogHeader>
           <form onSubmit={handleSubmit((d: any) => mutation.mutate(d))}>
             <div className="space-y-4 p-6 pt-0">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label>{t("warehouses.nameEn")} *</Label>
                   <Input {...register("nameEn")} />

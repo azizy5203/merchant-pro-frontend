@@ -315,7 +315,7 @@ export function PurchasesPage() {
           </DialogHeader>
           <form onSubmit={handleSubmit((d: any) => mutation.mutate(d))}>
             <div className="space-y-4 p-6 pt-0">
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="space-y-1.5">
                   <Label>{t("purchases.invoiceRef")}</Label>
                   <Input {...register("invoiceNumber")} />
@@ -395,10 +395,10 @@ export function PurchasesPage() {
                     return (
                       <div
                         key={field.id}
-                        className={`p-3 grid grid-cols-12 gap-2 items-center relative ${
+                        className={`p-3 grid grid-cols-1 md:grid-cols-12 gap-2 items-center relative ${
                           productSearchIdx === idx ? "z-50" : "z-0"
                         }`}>
-                        <div className="col-span-5 relative">
+                        <div className="col-span-1 md:col-span-5 relative">
                           <Input
                             placeholder={t("invoices.searchProduct")}
                             value={
@@ -460,14 +460,14 @@ export function PurchasesPage() {
                             </div>
                           )}
                         </div>
-                        <div className="col-span-2">
+                        <div className="col-span-1 md:col-span-2">
                           <Input
                             value={lines[idx]?.unit || ""}
                             readOnly
                             className="text-xs bg-secondary/50"
                           />
                         </div>
-                        <div className="col-span-2">
+                        <div className="col-span-1 md:col-span-2">
                           <Input
                             type="number"
                             min={1}
@@ -475,7 +475,7 @@ export function PurchasesPage() {
                             className="text-xs"
                           />
                         </div>
-                        <div className="col-span-2">
+                        <div className="col-span-1 md:col-span-2">
                           <Input
                             type="number"
                             step="0.01"
@@ -483,7 +483,7 @@ export function PurchasesPage() {
                             className="text-xs"
                           />
                         </div>
-                        <div className="col-span-1 text-xs text-end">
+                        <div className="col-span-1 md:col-span-1 text-xs text-start md:text-end">
                           {formatCurrency(lineTotal)}
                         </div>
                         <Button
@@ -501,7 +501,7 @@ export function PurchasesPage() {
               </div>
 
               <div className="flex justify-end">
-                <div className="w-65 space-y-2">
+                <div className="w-full md:w-72 space-y-2">
                   <div className="flex justify-between font-bold text-sm border-t border-border pt-2">
                     <span>{t("invoices.grandTotal")}</span>
                     <span>{formatCurrency(grandTotal)}</span>

@@ -322,7 +322,7 @@ export function ProductsPage() {
           </DialogHeader>
           <form onSubmit={handleSubmit((d: any) => handleSubmitForm(d))}>
             <div className="space-y-4 p-6 pt-0">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label>{t("products.nameEn")} *</Label>
                   <Input {...register("nameEn")} />
@@ -346,7 +346,7 @@ export function ProductsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label>{t("products.sku")}</Label>
                   <Input {...register("sku")} />
@@ -378,7 +378,7 @@ export function ProductsPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <Label>{t("products.category")}</Label>
                   <Select
@@ -424,7 +424,7 @@ export function ProductsPage() {
                 <p className="text-sm font-semibold">
                   {t("common.price")} & {t("common.profit")}
                 </p>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label>{t("products.costPrice")} *</Label>
                     <Input
@@ -463,7 +463,7 @@ export function ProductsPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <Label>{t("products.profitValue")} *</Label>
                     <Input
@@ -569,7 +569,7 @@ export function ProductsPage() {
                         </div>
                       </AccordionTrigger>
                       <AccordionContent className="pt-2 pb-4 space-y-4 border-t">
-                        <div className="grid grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div className="space-y-1.5">
                             <Label>{t("invoices.warehouse")} *</Label>
                             <Select
