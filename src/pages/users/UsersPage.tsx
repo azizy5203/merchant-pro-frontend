@@ -63,7 +63,7 @@ export function UsersPage() {
     watch,
     formState: { errors },
   } = useForm<UserForm>({
-    resolver: zodResolver(userSchema),
+    resolver: zodResolver(userSchema) as any,
     defaultValues: { status: true },
   });
 
@@ -176,7 +176,7 @@ export function UsersPage() {
               {editing ? t("users.editUser") : t("users.addUser")}
             </DialogTitle>
           </DialogHeader>
-          <form onSubmit={handleSubmit((d) => mutation.mutate(d))}>
+          <form onSubmit={handleSubmit((d: any) => mutation.mutate(d))}>
             <div className="space-y-4 p-6 pt-0">
               <div className="space-y-1.5">
                 <Label>{t("common.name")} *</Label>

@@ -62,7 +62,7 @@ export function CategoriesPage() {
     watch,
     formState: { errors },
   } = useForm<CategoryForm>({
-    resolver: zodResolver(catSchema),
+    resolver: zodResolver(catSchema) as any,
     defaultValues: { status: true },
   });
 
@@ -191,7 +191,7 @@ export function CategoriesPage() {
                 : t("categories.addCategory")}
             </DialogTitle>
           </DialogHeader>
-          <form onSubmit={handleSubmit((d) => mutation.mutate(d))}>
+          <form onSubmit={handleSubmit((d: any) => mutation.mutate(d))}>
             <div className="space-y-4 p-6 pt-0">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">

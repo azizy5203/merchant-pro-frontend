@@ -560,7 +560,8 @@ export function ProductsPage() {
                                 w.id === watch(`stocks.${index}.warehouseId`)
                             )?.nameEn || t("products.selectWarehouse")}
                           </span>
-                          {watch(`stocks.${index}.quantity`) > 0 && (
+                          {Number(watch(`stocks.${index}.quantity`) || 0) >
+                            0 && (
                             <Badge variant="secondary">
                               {watch(`stocks.${index}.quantity`)}
                             </Badge>

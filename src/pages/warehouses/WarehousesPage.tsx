@@ -62,7 +62,7 @@ export function WarehousesPage() {
     watch,
     formState: { errors },
   } = useForm<WHForm>({
-    resolver: zodResolver(whSchema),
+    resolver: zodResolver(whSchema) as any,
     defaultValues: { status: true },
   });
 
@@ -216,7 +216,7 @@ export function WarehousesPage() {
                 : t("warehouses.addWarehouse")}
             </DialogTitle>
           </DialogHeader>
-          <form onSubmit={handleSubmit((d) => mutation.mutate(d))}>
+          <form onSubmit={handleSubmit((d: any) => mutation.mutate(d))}>
             <div className="space-y-4 p-6 pt-0">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
