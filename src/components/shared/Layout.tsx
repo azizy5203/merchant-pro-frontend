@@ -23,6 +23,8 @@ import {
   Globe,
   User,
   ChevronDown,
+  Menu,
+  X,
 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -79,6 +81,7 @@ export function Layout({ children }: LayoutProps) {
   const { user, signOut } = useAuth();
   const location = useLocation();
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const isRTL = i18n.language === "ar";
 
@@ -90,16 +93,31 @@ export function Layout({ children }: LayoutProps) {
     localStorage.setItem("i18nextLng", newLang);
   };
 
-  const sidebarW = collapsed ? "w-16" : "w-64";
+  const sidebarW = collapsed ? "md:w-16" : "md:w-64";
+  const mobileTranslate = mobileOpen
+    ? "translate-x-0"
+    : isRTL
+    ? "translate-x-full"
+    : "-translate-x-full";
 
   return (
     <div
       className="flex h-screen overflow-hidden bg-background"
       dir={isRTL ? "rtl" : "ltr"}>
+      {mobileOpen && (
+        <button
+          aria-label="Close menu overlay"
+          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
       {/* Sidebar */}
       <aside
         className={cn(
-          "flex flex-col bg-sidebar border-e border-sidebar-border transition-all duration-300 flex-shrink-0 no-print",
+          "fixed md:relative inset-y-0 start-0 z-50 md:z-auto w-64 flex flex-col bg-sidebar border-e border-sidebar-border transition-all duration-300 flex-shrink-0 no-print",
+          "md:translate-x-0",
+          mobileTranslate,
           sidebarW
         )}>
         {/* Logo */}
@@ -107,7 +125,7 @@ export function Layout({ children }: LayoutProps) {
           <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center flex-shrink-0">
             <Package className="w-5 h-5 text-primary-foreground" />
           </div>
-          {!collapsed && (
+          {(!collapsed || mobileOpen) && (
             <div className="overflow-hidden">
               <p className="font-bold text-sm text-sidebar-foreground leading-tight">
                 {t("app.name")}
@@ -117,6 +135,13 @@ export function Layout({ children }: LayoutProps) {
               </p>
             </div>
           )}
+          <Button
+            variant="ghost"
+            size="icon"
+            className="ms-auto md:hidden h-8 w-8"
+            onClick={() => setMobileOpen(false)}>
+            <X className="w-4 h-4" />
+          </Button>
         </div>
 
         {/* Nav */}
@@ -131,6 +156,7 @@ export function Layout({ children }: LayoutProps) {
               <Link
                 key={key}
                 to={path}
+                onClick={() => setMobileOpen(false)}
                 title={collapsed ? t(`nav.${key}`) : undefined}
                 className={cn(
                   "flex items-center gap-3 px-4 py-2.5 mx-2 rounded-md text-sm transition-all duration-150 group",
@@ -144,7 +170,7 @@ export function Layout({ children }: LayoutProps) {
                     active && "text-sidebar-primary"
                   )}
                 />
-                {!collapsed && (
+                {(!collapsed || mobileOpen) && (
                   <span className="truncate">{t(`nav.${key}`)}</span>
                 )}
               </Link>
@@ -155,7 +181,7 @@ export function Layout({ children }: LayoutProps) {
         {/* Collapse toggle */}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="flex items-center justify-center p-3 border-t border-sidebar-border text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent/50 transition-colors">
+          className="hidden md:flex items-center justify-center p-3 border-t border-sidebar-border text-sidebar-foreground hover:text-sidebar-accent-foreground hover:bg-sidebar-accent/50 transition-colors">
           {isRTL ? (
             collapsed ? (
               <ChevronLeft className="w-4 h-4" />
@@ -174,7 +200,15 @@ export function Layout({ children }: LayoutProps) {
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Topbar */}
         <header className="h-16 flex items-center justify-between px-6 border-b border-border bg-card/50 backdrop-blur-sm flex-shrink-0 no-print">
-          <div />
+          <div>
+            <Button
+              variant="outline"
+              size="icon"
+              className="md:hidden"
+              onClick={() => setMobileOpen(true)}>
+              <Menu className="w-4 h-4" />
+            </Button>
+          </div>
           <div className="flex items-center gap-3">
             {/* Language Toggle */}
             <Button
