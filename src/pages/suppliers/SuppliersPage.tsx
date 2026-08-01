@@ -352,9 +352,9 @@ export function SuppliersPage() {
         ]}
         onImport={async (rows) => {
           try {
-            await api.post("/suppliers/import", { rows });
+            const res = await api.post("/suppliers/import", { rows });
             qc.invalidateQueries({ queryKey: ["suppliers"] });
-            return { errors: [] };
+            return { errors: res.data?.errors ?? [] };
           } catch (e: any) {
             return { errors: [getApiErrorMessage(e, t("common.error"))] };
           }

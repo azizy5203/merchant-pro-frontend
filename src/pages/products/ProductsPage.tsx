@@ -663,9 +663,9 @@ export function ProductsPage() {
         ]}
         onImport={async (rows) => {
           try {
-            await api.post("/products/import", { rows });
+            const res = await api.post("/products/import", { rows });
             qc.invalidateQueries({ queryKey: ["products"] });
-            return { errors: [] };
+            return { errors: res.data?.errors ?? [] };
           } catch (e: any) {
             return { errors: [getApiErrorMessage(e, t("common.error"))] };
           }

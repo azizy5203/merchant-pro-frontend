@@ -10,6 +10,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { toast } from "@/hooks/use-toast";
+import { getApiErrorMessage } from "@/lib/errors";
 import { Upload, AlertCircle, CheckCircle } from "lucide-react";
 
 interface ImportModalProps {
@@ -29,10 +30,21 @@ export function ImportModal({
 }: ImportModalProps) {
   const { t } = useTranslation();
   const fileRef = useRef<HTMLInputElement>(null);
-  const [preview, setPreview] = useState<Record<string, unknown>[]>([]);
+  const [rows, setRows] = useState<Record<string, unknown>[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const [importing, setImporting] = useState(false);
   const [imported, setImported] = useState(false);
+
+  const preview = rows.slice(0, 5);
+
+  const mapRow = (row: Record<string, unknown>) => {
+    const out: Record<string, unknown> = {};
+    for (const c of columns) {
+      const value = row[c.label] ?? row[c.key];
+      if (value !== undefined) out[c.key] = value;
+    }
+    return out;
+  };
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -41,8 +53,8 @@ export function ImportModal({
     reader.onload = (ev) => {
       const wb = XLSX.read(ev.target?.result, { type: "binary" });
       const ws = wb.Sheets[wb.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json<Record<string, unknown>>(ws);
-      setPreview(rows.slice(0, 5));
+      const parsed = XLSX.utils.sheet_to_json<Record<string, unknown>>(ws);
+      setRows(parsed.map((r) => mapRow(r)));
       setErrors([]);
       setImported(false);
     };
@@ -50,15 +62,20 @@ export function ImportModal({
   };
 
   const handleImport = async () => {
-    if (!preview.length) return;
+    if (!rows.length) return;
     setImporting(true);
-    const result = await onImport(preview);
-    setImporting(false);
-    if (result.errors.length) {
-      setErrors(result.errors);
-    } else {
-      setImported(true);
-      toast({ title: t("common.success"), variant: "success" });
+    try {
+      const result = await onImport(rows);
+      if (result.errors.length) {
+        setErrors(result.errors);
+      } else {
+        setImported(true);
+        toast({ title: t("common.success"), variant: "success" });
+      }
+    } catch (e) {
+      setErrors([getApiErrorMessage(e, t("common.error"))]);
+    } finally {
+      setImporting(false);
     }
   };
 
@@ -185,7 +202,7 @@ export function ImportModal({
           </Button>
           <Button
             onClick={handleImport}
-            disabled={!preview.length || importing}>
+            disabled={!rows.length || importing}>
             {importing ? t("common.loading") : t("common.import")}
           </Button>
         </DialogFooter>

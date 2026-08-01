@@ -387,9 +387,9 @@ export function ClientsPage() {
         ]}
         onImport={async (rows) => {
           try {
-            await api.post("/clients/import", { rows });
+            const res = await api.post("/clients/import", { rows });
             qc.invalidateQueries({ queryKey: ["clients"] });
-            return { errors: [] };
+            return { errors: res.data?.errors ?? [] };
           } catch (e: any) {
             return { errors: [getApiErrorMessage(e, t("common.error"))] };
           }
